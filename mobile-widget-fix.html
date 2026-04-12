@@ -1,0 +1,185 @@
+<!--
+=============================================================================
+  ДИАГНОЗ БАГА: Пустое пространство внутри виджета на мобильном Safari
+  Сайт: newyorkfitspo.ru (Тильда) + виджет GetCourse
+=============================================================================
+
+АРХИТЕКТУРА СТРАНИЦЫ:
+  Тильда (внешняя страница) -> блок с iframe -> GetCourse (форма оплаты)
+
+ПРИЧИНА БАГА:
+
+  1. ГЛАВНАЯ ПРИЧИНА — iOS Safari и 100vh:
+     GetCourse и/или Тильда используют высоту "100vh" для контейнера виджета.
+     На iOS Safari 100vh = полная высота экрана ВКЛЮЧАЯ адресную строку Safari
+     (~75px), которая скрывается при скролле. Из-за этого контейнер/iframe
+     оказывается на ~75px (а то и больше) выше, чем видимая область,
+     и снизу появляется белое пустое пространство.
+
+  2. GetCourse iframe resize script:
+     GetCourse присылает родительской (Тильда) странице сообщение через
+     window.postMessage с высотой iframe. Скрипт внутри iframe читает
+     document.body.scrollHeight, но на iOS Safari этот метод возвращает
+     ЗАВЫШЕННОЕ значение — он включает padding, invisible overflow или
+     вычисляет размер с учётом скрытой адресной строки браузера.
+     В результате iframe получает высоту 600-800px, хотя контента 380-420px.
+
+  3. Тильда блок с iframe:
+     Блок Тильды (обычно T396, T-Cover или кастомный HTML-блок),
+     в который вставлен виджет, сам может иметь min-height: 100vh,
+     что приводит к той же проблеме.
+
+ИТОГ: Пользователь видит форму оплаты + 200-400px пустоты снизу в Safari.
+
+=============================================================================
+  ГДЕ ВСТАВИТЬ КОД В ТИЛЬДЕ:
+=============================================================================
+
+  Способ 1 (ЛУЧШИЙ — только для этой страницы):
+    1. Открыть редактор Тильды
+    2. Перейти на страницу https://newyorkfitspo.ru/ex/ex-n2344
+    3. Нажать на иконку настроек страницы (шестерёнка рядом с названием страницы)
+    4. Перейти во вкладку "HTML" (или "SEO")
+    5. В поле "HTML-код перед закрывающим тегом </body>" вставить КОД НИЖЕ
+    6. Нажать "Сохранить" и "Опубликовать"
+
+  Способ 2 (для всего сайта):
+    1. Настройки проекта (в верхнем меню Тильды)
+    2. Раздел "Ещё" -> "Кастомный CSS" и "Кастомный JS"
+    3. В CSS вставить содержимое тега <style> из кода ниже
+    4. В JS вставить содержимое тега <script> из кода ниже
+
+=============================================================================
+  КОД ДЛЯ ВСТАВКИ (вставлять целиком, включая теги <style> и <script>):
+=============================================================================
+-->
+
+<style id="gc-iframe-mobile-fix">
+/*
+ * Фикс для iOS Safari: убираем пустое пространство
+ * в виджете GetCourse на мобильных устройствах
+ */
+@media screen and (max-width: 768px) {
+
+  /* Тильда-контейнеры которые могут иметь лишний min-height */
+  .t-cover,
+  .t396,
+  .t-section,
+  [data-record-type="396"],
+  [data-record-type="cover"] {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  /* iframe виджета GetCourse */
+  iframe[src*="getcourse"],
+  iframe[src*="newyorkfitspo"],
+  .t-cover__carrier iframe,
+  .t396__artboard iframe {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  /* Общий фикс — убираем min-height у всех iframe на странице */
+  iframe {
+    min-height: 0 !important;
+  }
+}
+</style>
+
+<script id="gc-iframe-safari-fix">
+(function () {
+  'use strict';
+
+  var isIOS    = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+  if (!isIOS && !isSafari) return; // Запускаем только на iOS/Safari
+
+  /**
+   * Перехватываем сообщение от GetCourse с высотой iframe.
+   * GetCourse присылает: { type: 'resize', height: N }
+   * Мы ограничиваем высоту разумным максимумом.
+   */
+  window.addEventListener('message', function (event) {
+    try {
+      var data = event.data;
+      if (typeof data === 'string') {
+        try { data = JSON.parse(data); } catch (e) {}
+      }
+
+      var reportedHeight = null;
+      if (data && typeof data === 'object') {
+        // GetCourse использует разные форматы в разных версиях
+        reportedHeight = data.height || data.value || data.h || null;
+        if (reportedHeight) reportedHeight = parseInt(reportedHeight, 10);
+      }
+
+      if (!reportedHeight || isNaN(reportedHeight)) return;
+
+      // Находим iframe от которого пришло сообщение
+      var iframes = document.querySelectorAll('iframe');
+      iframes.forEach(function (iframe) {
+        try {
+          if (iframe.contentWindow !== event.source) return;
+
+          /*
+           * iOS Safari завышает scrollHeight примерно на высоту
+           * адресной строки Safari (~75px) или больше.
+           * Если сообщённая высота > 560px для формы оплаты —
+           * это почти наверняка завышение. Ограничиваем 560px.
+           *
+           * НАСТРОЙКА: если форма оплаты большая (много полей),
+           * увеличьте значение 560 до нужного (например, 700).
+           */
+          var MAX_FORM_HEIGHT = 560;
+          var correctedHeight = Math.min(reportedHeight, MAX_FORM_HEIGHT);
+
+          iframe.style.height    = correctedHeight + 'px';
+          iframe.style.minHeight = '0';
+
+        } catch (e) { /* cross-origin — пропускаем */ }
+      });
+
+    } catch (e) { /* silent */ }
+  });
+
+  /**
+   * Дополнительный фикс: принудительно сбрасываем min-height у
+   * Тильда-контейнеров и iframe после загрузки страницы.
+   */
+  function fixTildaContainers() {
+    // Убираем min-height: 100vh у блоков Тильды
+    var allElements = document.querySelectorAll(
+      '.t-cover, .t396, .t-section, [data-record-type], .t-container'
+    );
+    allElements.forEach(function (el) {
+      var computed = window.getComputedStyle(el);
+      var minH = parseInt(computed.minHeight, 10);
+      // Если min-height больше 80% высоты окна — это 100vh баг
+      if (minH > window.innerHeight * 0.8) {
+        el.style.minHeight = 'auto';
+        el.style.height    = 'auto';
+      }
+    });
+
+    // Сбрасываем у всех iframe
+    document.querySelectorAll('iframe').forEach(function (iframe) {
+      iframe.style.minHeight = '0';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      fixTildaContainers();
+      setTimeout(fixTildaContainers, 300);
+      setTimeout(fixTildaContainers, 800);
+    });
+  } else {
+    fixTildaContainers();
+    setTimeout(fixTildaContainers, 300);
+    setTimeout(fixTildaContainers, 800);
+  }
+
+}());
+</script>
