@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "tool": "vkusvill_cart_link_create",
+    "source": "reconstructed from public documentation",
+    "reference": "https://github.com/Elzehorn/vv_mcp"
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "vkusvill_cart_link_create",
+      "arguments": {
+        "items": [
+          {"xml_id": "173204", "quantity": 1},
+          {"xml_id": "218445", "quantity": 2}
+        ]
+      }
+    },
+    "id": 4
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"cart_url\": \"https://vkusvill.ru/?share_basket=xK9mP3qR7tYwZ2\"}"
+        }
+      ]
+    },
+    "id": 4
+  },
+  "parsed_response": {
+    "cart_url": "https://vkusvill.ru/?share_basket=xK9mP3qR7tYwZ2"
+  },
+  "notes": "Инструмент создаёт ссылку для добавления набора товаров в корзину ВкусВилла. Полезен для use-case 'список покупок из рецепта', но сам рецепт здесь не хранится."
+}

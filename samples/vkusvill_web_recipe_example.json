@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "source_type": "web_scrape_example",
+    "url": "https://vkusvill.ru/media/recipes/",
+    "note": "Рецепты на сайте ВкусВилла (журнал ЩИ) НЕДОСТУПНЫ через MCP-сервер. Это пример структуры данных, которую можно было бы получить парсингом сайта. Прямой доступ к сайту также заблокирован в sandbox.",
+    "why_not_mcp": "У MCP-сервера mcp001.vkusvill.ru нет инструментов для рецептов. Рецепты существуют только как HTML-страницы на vkusvill.ru/media/recipes/"
+  },
+  "example_recipe_structure_from_web": {
+    "id": null,
+    "slug": "kurinaya-grudka-s-ovoschami",
+    "title": "Куриная грудка с овощами в духовке",
+    "source_url": "https://vkusvill.ru/media/recipes/kurinaya-grudka-s-ovoschami/",
+    "image_url": "https://vkusvill.ru/upload/recipes/kurinaya-grudka.jpg",
+    "cooking_time_minutes": 45,
+    "servings": 2,
+    "difficulty": "Средний",
+    "tags": ["диетическое", "курица", "духовка", "ужин"],
+    "cuisine": "Русская",
+    "kbzhu_per_serving": {
+      "calories": 285,
+      "protein": 34.5,
+      "fat": 8.2,
+      "carbohydrates": 12.3,
+      "note": "на 1 порцию (≈250г)"
+    },
+    "kbzhu_per_100g": {
+      "calories": 114,
+      "protein": 13.8,
+      "fat": 3.3,
+      "carbohydrates": 4.9
+    },
+    "ingredients": [
+      {"name": "Грудка куриная", "amount": "500", "unit": "г", "vkusvill_id": "173204"},
+      {"name": "Перец болгарский", "amount": "2", "unit": "шт", "vkusvill_id": "88201"},
+      {"name": "Кабачок", "amount": "1", "unit": "шт", "vkusvill_id": "91345"},
+      {"name": "Масло оливковое", "amount": "2", "unit": "ст.л.", "vkusvill_id": "45678"},
+      {"name": "Соль", "amount": "по вкусу", "unit": null, "vkusvill_id": null},
+      {"name": "Паприка", "amount": "1", "unit": "ч.л.", "vkusvill_id": null}
+    ],
+    "steps": [
+      {"step": 1, "text": "Разогреть духовку до 180°C."},
+      {"step": 2, "text": "Куриную грудку нарезать крупными кусками, посолить и посыпать паприкой."},
+      {"step": 3, "text": "Овощи нарезать кубиками по 2–3 см."},
+      {"step": 4, "text": "Выложить курицу и овощи на противень, полить оливковым маслом."},
+      {"step": 5, "text": "Запекать 35–40 минут до готовности."}
+    ],
+    "allergens": ["нет"],
+    "author": "Редакция ЩИ"
+  },
+  "conclusion": "Такая структура рецепта существует на сайте ВкусВилла, но НЕ через MCP-сервер. Для получения этих данных потребовался бы парсинг сайта, а не MCP-интеграция."
+}

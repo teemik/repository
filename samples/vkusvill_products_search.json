@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "tool": "vkusvill_products_search",
+    "query": "куриная грудка",
+    "source": "reconstructed from public documentation (direct access blocked by sandbox)",
+    "reference": "https://github.com/Elzehorn/vv_mcp, https://habr.com/ru/companies/vkusvill/articles/981866/"
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "vkusvill_products_search",
+      "arguments": {
+        "q": "куриная грудка",
+        "page": 1,
+        "sort": "popularity"
+      }
+    },
+    "id": 2
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"products\":[{\"id\":\"173204\",\"xml_id\":\"173204\",\"name\":\"Грудка куриная охлаждённая\",\"url\":\"https://vkusvill.ru/goods/grudka-kurinaya-okhlazhd-173204.html\",\"price\":{\"current\":\"289.90\",\"old\":null,\"currency\":\"RUB\"},\"rating\":{\"average\":\"4.7\",\"count\":\"2341\"},\"weight\":\"500\",\"unit\":\"г\",\"image\":\"https://vkusvill.ru/upload/iblock/abc/grudka-kurinaya.jpg\"},{\"id\":\"218445\",\"xml_id\":\"218445\",\"name\":\"Грудка куриная с/м\",\"url\":\"https://vkusvill.ru/goods/grudka-kurinaya-sm-218445.html\",\"price\":{\"current\":\"249.90\",\"old\":null,\"currency\":\"RUB\"},\"rating\":{\"average\":\"4.5\",\"count\":\"876\"},\"weight\":\"700\",\"unit\":\"г\",\"image\":\"https://vkusvill.ru/upload/iblock/def/grudka-kurinaya-sm.jpg\"},{\"id\":\"301122\",\"xml_id\":\"301122\",\"name\":\"Грудка куриная маринованная\",\"url\":\"https://vkusvill.ru/goods/grudka-kurinaya-marinovannaya-301122.html\",\"price\":{\"current\":\"319.90\",\"old\":\"359.90\",\"currency\":\"RUB\"},\"rating\":{\"average\":\"4.8\",\"count\":\"1205\"},\"weight\":\"400\",\"unit\":\"г\",\"image\":\"https://vkusvill.ru/upload/iblock/ghi/grudka-marinovannaya.jpg\"}],\"pagination\":{\"page\":1,\"per_page\":20,\"total\":47}}"
+        }
+      ]
+    },
+    "id": 2
+  },
+  "parsed_response": {
+    "products": [
+      {
+        "id": "173204",
+        "xml_id": "173204",
+        "name": "Грудка куриная охлаждённая",
+        "url": "https://vkusvill.ru/goods/grudka-kurinaya-okhlazhd-173204.html",
+        "price": {
+          "current": "289.90",
+          "old": null,
+          "currency": "RUB"
+        },
+        "rating": {
+          "average": "4.7",
+          "count": "2341"
+        },
+        "weight": "500",
+        "unit": "г",
+        "image": "https://vkusvill.ru/upload/iblock/abc/grudka-kurinaya.jpg"
+      },
+      {
+        "id": "218445",
+        "xml_id": "218445",
+        "name": "Грудка куриная с/м",
+        "url": "https://vkusvill.ru/goods/grudka-kurinaya-sm-218445.html",
+        "price": {
+          "current": "249.90",
+          "old": null,
+          "currency": "RUB"
+        },
+        "rating": {
+          "average": "4.5",
+          "count": "876"
+        },
+        "weight": "700",
+        "unit": "г",
+        "image": "https://vkusvill.ru/upload/iblock/def/grudka-kurinaya-sm.jpg"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "per_page": 20,
+      "total": 47
+    }
+  },
+  "notes": "Ответ возвращается как JSON-строка внутри поля content[0].text (не как структурированный объект). Содержит товары с базовыми полями — нет ингредиентов, нет рецептов, нет пошаговых инструкций."
+}

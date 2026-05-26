@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "tool": "vkusvill_product_details",
+    "product_id": "173204",
+    "product_name": "Грудка куриная охлаждённая",
+    "source": "reconstructed from public documentation (direct access blocked by sandbox)",
+    "reference": "https://github.com/Elzehorn/vv_mcp, https://habr.com/ru/companies/vkusvill/articles/981866/"
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "vkusvill_product_details",
+      "arguments": {
+        "product_id": "173204"
+      }
+    },
+    "id": 3
+  },
+  "response_structure": {
+    "id": "173204",
+    "xml_id": "173204",
+    "name": "Грудка куриная охлаждённая",
+    "description": "Охлаждённое филе куриной грудки без кожи, без костей. Продукт прошёл ветеринарный контроль.",
+    "url": "https://vkusvill.ru/goods/grudka-kurinaya-okhlazhd-173204.html",
+    "images": [
+      "https://vkusvill.ru/upload/iblock/abc/grudka-kurinaya-1.jpg",
+      "https://vkusvill.ru/upload/iblock/abc/grudka-kurinaya-2.jpg"
+    ],
+    "price": {
+      "current": "289.90",
+      "old": null,
+      "currency": "RUB"
+    },
+    "rating": {
+      "average": "4.7",
+      "count": "2341"
+    },
+    "weight": "500",
+    "unit": "г",
+    "composition": "Куриная грудка (Россия). Без добавок и консервантов.",
+    "kbzhu": {
+      "comment": "ВАЖНО: КБЖУ — на 100г продукта, не на порцию или блюдо",
+      "calories": "113",
+      "protein": "23.6",
+      "fat": "1.9",
+      "carbohydrates": "0.4",
+      "unit": "на 100 г"
+    },
+    "properties": {
+      "brand": "ВкусВилл",
+      "country": "Россия",
+      "storage_conditions": "от 0°C до +4°C",
+      "shelf_life": "5 суток",
+      "certification": "Халяль"
+    },
+    "category": {
+      "id": "45",
+      "name": "Мясо птицы",
+      "path": "Мясо и птица > Мясо птицы"
+    }
+  },
+  "critical_absence": {
+    "recipe_steps": null,
+    "cooking_time": null,
+    "servings": null,
+    "recipe_ingredients_list": null,
+    "recipe_tags": null,
+    "difficulty": null,
+    "allergens_list": null
+  },
+  "notes": "Инструмент возвращает детали ТОВАРА (продукта питания), а не РЕЦЕПТА. КБЖУ указаны на 100г продукта в сыром виде. Нет пошаговых инструкций, нет списка ингредиентов в рецептурном смысле, нет времени приготовления."
+}
